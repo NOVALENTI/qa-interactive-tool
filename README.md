@@ -1,6 +1,6 @@
 # QA Interactive Tool
 
-A Python / Playwright browser-automation prototype for inspecting page links, exercising a form field, and recording navigation steps.
+A Python / Playwright browser-automation and offline site-quality toolkit for inspecting page links, exercising a form field, and recording navigation steps.
 
 **Created by Valentino Herrera** · Python · Playwright · pytest · Docker · GitHub Actions
 
@@ -11,6 +11,14 @@ A Python / Playwright browser-automation prototype for inspecting page links, ex
 - **Form interaction**: types a test value into a form field, but does not yet validate full form submission.
 - **Journey logging**: captures navigation steps. Search-flow execution is still a prototype.
 - **Testing and CI**: pytest tests plus a GitHub Actions workflow.
+
+## Offline site audit
+
+```bash
+python -m src.site_audit path/to/exported-site
+```
+
+Recursively examines local HTML for broken internal links, missing fragment targets, repeated element IDs and images without alt attributes. Produces machine-readable findings and a nonzero exit status for failed checks. External links are excluded; this is not a full accessibility or HTTP availability audit.
 
 ## Setup
 
@@ -39,4 +47,4 @@ Run interactive mode with `python main.py` or the tests with `PYTHONPATH=. pytes
 4. Add structured error reporting and safe input restrictions.
 
 ## Responsible use
-Only test sites you own or have permission to test. This is a **demonstration/prototype**, not a production QA service. No production credentials are included.
+Only test sites you own or have permission to test. Browser workflows are under development; the tool is not a managed QA service. No production credentials are included.
