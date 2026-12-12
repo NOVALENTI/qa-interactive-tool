@@ -1,5 +1,8 @@
 # QA Interactive Tool
 
+**[Try the interactive browser application](https://novalenti-workbench.onrender.com/#qa)** — no installation required. This browser implementation complements the repository's original software.
+
+
 A Python / Playwright browser-automation and offline site-quality toolkit for inspecting page links, exercising a form field, and recording navigation steps.
 
 **Created by Valentino Herrera** · Python · Playwright · pytest · Docker · GitHub Actions
