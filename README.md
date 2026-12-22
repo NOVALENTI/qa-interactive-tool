@@ -1,53 +1,57 @@
 # QA Interactive Tool
 
-**[Try the interactive browser application](https://novalenti-workbench.onrender.com/#qa)** — no installation required. This browser implementation complements the repository's original software.
+Checks web pages for problems that stop people using them. It includes an offline audit for a folder of HTML, and Playwright scripts that open a page and work through it.
 
+[![Website Check highlighting a problem on a bakery page](https://raw.githubusercontent.com/NOVALENTI/NOVALENTI/main/workbench/img/qa.png)](https://novalenti-workbench.onrender.com/#qa)
 
-A Python / Playwright browser-automation and offline site-quality toolkit for inspecting page links, exercising a form field, and recording navigation steps.
+**[Try Website Check in your browser](https://novalenti-workbench.onrender.com/#qa)** to find and repair problems in a single page. This repository holds the Python tools.
 
-**Created by Valentino Herrera** · Python · Playwright · pytest · Docker · GitHub Actions
+## Audit a folder of pages
 
-![CI](https://github.com/NOVALENTI/qa-interactive-tool/actions/workflows/main.yml/badge.svg)
-
-## What it does
-- **Link inventory**: extracts links from a page and writes structured JSON. It does not yet check every link's HTTP status.
-- **Form interaction**: types a test value into a form field, but does not yet validate full form submission.
-- **Journey logging**: captures navigation steps. Search-flow execution is still a prototype.
-- **Testing and CI**: pytest tests plus a GitHub Actions workflow.
-
-## Offline site audit
+Works offline, with no packages to install.
 
 ```bash
 python -m src.site_audit path/to/exported-site
 ```
 
-Recursively examines local HTML for broken internal links, missing fragment targets, repeated element IDs and images without alt attributes. Produces machine-readable findings and a nonzero exit status for failed checks. External links are excluded; this is not a full accessibility or HTTP availability audit.
+It finds broken links between pages, links to missing sections, repeated IDs and images without descriptions. It exits with 1 when it finds something, so it can guard a deployment.
 
-## Setup
+## Drive a real browser
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
 python main.py --tool links --url https://example.com
 ```
 
-Run interactive mode with `python main.py` or the tests with `PYTHONPATH=. pytest -q`.
+| Tool | What it does today |
+| --- | --- |
+| `links` | Lists every link on a page and saves it as JSON. It doesn’t yet request each one. |
+| `form` | Fills in a form field. It doesn’t yet confirm a full submission. |
+| `journey` | Opens a page and records the steps. The search step is a prototype. |
 
-## Structure
-- `main.py` — CLI entry point and menu
-- `src/links.py` — link collection
-- `src/forms.py` — form-field interaction
-- `src/journey.py` — navigation logging
-- `tests/` — tests
-- `.github/workflows/main.yml` — GitHub Actions workflow
+Run `python main.py` for a menu. Only test sites you own or have permission to test.
 
-## Roadmap
-1. Add per-link HTTP validation.
-2. Move browser tests onto deterministic local fixtures.
-3. Implement verified search and full form journeys.
-4. Add structured error reporting and safe input restrictions.
+## How it fits together
 
-## Responsible use
-Only test sites you own or have permission to test. Browser workflows are under development; the tool is not a managed QA service. No production credentials are included.
+```mermaid
+flowchart LR
+  A[HTML files] --> B[site_audit] --> D[JSON and exit code]
+  C[Live page] --> E[Playwright: links, forms, journey] --> D
+```
+
+## Tests
+
+```bash
+PYTHONPATH=. pytest tests/test_site_audit.py -q   # offline
+PYTHONPATH=. pytest -q                            # needs Chromium and internet access
+```
+
+## Next
+
+Request every link and report its status, move browser tests to local pages, and finish the form and search journeys.
+
+## Rights
+
+© 2026 Valentino Herrera. All rights reserved. You may view and fork this repository under GitHub’s terms. For commercial use or adapted versions, email [valentinoherreraofficial@gmail.com](mailto:valentinoherreraofficial@gmail.com).
